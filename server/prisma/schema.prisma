@@ -1,0 +1,91 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Patient {
+  id              String   @id @default(uuid())
+  name            String
+  age             Int
+  gender          String
+  patientId       String   @unique // #PT-2024-XXXX
+  department      String
+  roomNo          String?
+  status          String   // Admitted, Pending, Discharged
+  admissionDate   DateTime @default(now())
+  
+  // Relations
+  room            Room?    @relation(fields: [roomNo], references: [number])
+
+  @@map("patients")
+}
+
+model Room {
+  id          String   @id @default(uuid())
+  number      String   @unique
+  wing        String
+  level       String
+  department  String
+  type        String
+  status      String   // Available, Occupied, Maintenance
+  etr         String?  // Estimated Time of Recovery
+  vitalsType  String?  // heart, o2, offline
+
+  // Relations
+  patients    Patient[]
+
+  @@map("rooms")
+}
+
+model Doctor {
+  id          String   @id @default(uuid())
+  name        String
+  email       String   @unique
+  password    String
+  role        String
+  department  String
+  avatar      String?
+
+  // Relations
+  shifts      Shift[]
+
+  @@map("doctors")
+}
+
+model Shift {
+  id          String   @id @default(uuid())
+  doctorId    String
+  day         String   // Mon, Tue, etc.
+  startTime   String   // "08:00"
+  endTime     String   // "16:00"
+  type        String   // surgery, ward, opd, etc.
+  top         Int
+  height      Int
+
+  // Relations
+  doctor      Doctor   @relation(fields: [doctorId], references: [id])
+
+  @@map("shifts")
+}
+
+model InventoryItem {
+  id          String   @id @default(uuid())
+  sku         String   @unique
+  name        String
+  image       String?
+  category    String   // Critical Supplies, Medications, etc.
+  stockLevel  Int
+  maxStock    Int
+  status      String   // Critically Low, Stable, Optimized, Low Warning
+  expiryDate  DateTime?
+  expiryWarning String?
+
+  @@map("inventory_items")
+}

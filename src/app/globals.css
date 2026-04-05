@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00478d;
+  --color-primary-container: #005eb8;
+  --color-secondary: #006a6a;
+  --color-secondary-container: #8cf3f3;
+  --color-tertiary: #364959;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-surface: #f7f9fb;
+  --color-on-surface: #191c1e;
+  --color-on-surface-variant: #424752;
+  --color-surface-container: #eceef0;
+  --color-surface-container-low: #f2f4f6;
+  --color-surface-container-high: #e6e8ea;
+  --color-surface-container-highest: #e0e3e5;
+
+  --rounded-lg: 0.25rem;
+  --rounded-xl: 0.5rem;
+  --rounded-2xl: 1rem;
+  --rounded-3xl: 1.5rem;
+  --rounded-full: 9999px;
+
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: #f7f9fb;
+    --foreground: #191c1e;
+  }
+
+  .dark {
+    --background: #191c1e;
+    --foreground: #f7f9fb;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter);
+    @apply antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/40 backdrop-blur-md border border-white/20 shadow-sm transition-all;
+  }
+  
+  .dark .glass {
+    @apply bg-slate-900/40 border-slate-700/30;
+  }
+
+  .vignette {
+    background: radial-gradient(circle, transparent 0%, rgba(54, 73, 89, 0.05) 100%);
+  }
+  
+  .doctor-card-gradient {
+    background: linear-gradient(135deg, #00478d 0%, #005eb8 100%);
+  }
+}
+
